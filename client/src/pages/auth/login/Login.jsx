@@ -688,226 +688,226 @@
 
 
     
-//   // Enhanced form validation
-//   const validatedForm = () => {
-//     let newErrors = {};
+  // Enhanced form validation
+  const validatedForm = () => {
+    let newErrors = {};
 
-//     // Email validation with additional security checks
-//     if (!email) {
-//       newErrors.email = "Email is required";
-//     } else if (
-//       !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)
-//     ) {
-//       newErrors.email = "Please enter a valid email address";
-//     } else if (email.length > 254) {
-//       newErrors.email = "Email is too long";
-//     } else if (
-//       email.includes("..") ||
-//       email.startsWith(".") ||
-//       email.endsWith(".")
-//     ) {
-//       newErrors.email = "Invalid email format";
-//     }
+    // Email validation with additional security checks
+    if (!email) {
+      newErrors.email = "Email is required";
+    } else if (
+      !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)
+    ) {
+      newErrors.email = "Please enter a valid email address";
+    } else if (email.length > 254) {
+      newErrors.email = "Email is too long";
+    } else if (
+      email.includes("..") ||
+      email.startsWith(".") ||
+      email.endsWith(".")
+    ) {
+      newErrors.email = "Invalid email format";
+    }
 
-//     // Enhanced password validation
-//     if (!password) {
-//       newErrors.password = "Password is required";
-//     } else if (password.length < 8) {
-//       newErrors.password = "Password must be at least 8 characters long";
-//     } else if (password.length > 128) {
-//       newErrors.password = "Password is too long (max 128 characters)";
-//     } else if (
-//       !/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])/.test(
-//         password
-//       )
-//     ) {
-//       newErrors.password =
-//         "Password must contain uppercase, lowercase, number, and special character";
-//     } else if (/(.)\1{2,}/.test(password)) {
-//       newErrors.password = "Password cannot contain repeated characters";
-//     } else if (
-//       /^(?:password|123456|qwerty|abc123|admin|root|user)$/i.test(password)
-//     ) {
-//       newErrors.password = "This password is too common and not secure";
-//     }
+    // Enhanced password validation
+    if (!password) {
+      newErrors.password = "Password is required";
+    } else if (password.length < 8) {
+      newErrors.password = "Password must be at least 8 characters long";
+    } else if (password.length > 128) {
+      newErrors.password = "Password is too long (max 128 characters)";
+    } else if (
+      !/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])/.test(
+        password
+      )
+    ) {
+      newErrors.password =
+        "Password must contain uppercase, lowercase, number, and special character";
+    } else if (/(.)\1{2,}/.test(password)) {
+      newErrors.password = "Password cannot contain repeated characters";
+    } else if (
+      /^(?:password|123456|qwerty|abc123|admin|root|user)$/i.test(password)
+    ) {
+      newErrors.password = "This password is too common and not secure";
+    }
 
-//     // Captcha validation
-//     if (showCaptcha && captchaValue.toUpperCase() !== captchaChallenge) {
-//       newErrors.captcha = "Captcha verification failed";
-//     }
+    // Captcha validation
+    if (showCaptcha && captchaValue.toUpperCase() !== captchaChallenge) {
+      newErrors.captcha = "Captcha verification failed";
+    }
 
-//     // Check for suspicious patterns
-//     const suspiciousPatterns = [
-//       /[<>\"']/, // Potential XSS
-//       /union.*select/i, // SQL injection
-//       /javascript:/i, // XSS
-//       /%[0-9a-f]{2}/i, // URL encoding
-//     ];
+    // Check for suspicious patterns
+    const suspiciousPatterns = [
+      /[<>\"']/, // Potential XSS
+      /union.*select/i, // SQL injection
+      /javascript:/i, // XSS
+      /%[0-9a-f]{2}/i, // URL encoding
+    ];
 
-//     if (
-//       suspiciousPatterns.some(
-//         (pattern) => pattern.test(email) || pattern.test(password)
-//       )
-//     ) {
-//       setIsSuspiciousActivity(true);
-//       newErrors.security =
-//         "Suspicious input detected. Please contact support if this is legitimate.";
-//     }
+    if (
+      suspiciousPatterns.some(
+        (pattern) => pattern.test(email) || pattern.test(password)
+      )
+    ) {
+      setIsSuspiciousActivity(true);
+      newErrors.security =
+        "Suspicious input detected. Please contact support if this is legitimate.";
+    }
 
-//     setLoginErr(newErrors);
-//     return Object.keys(newErrors).length === 0;
-//   };
+    setLoginErr(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
-//   // Handle account lockout
-//   const handleFailedLogin = () => {
-//     loginAttemptsRef.current += 1;
-//     setLoginAttempts(loginAttemptsRef.current);
-//     lastFailedAttemptRef.current = Date.now();
+  // Handle account lockout
+  const handleFailedLogin = () => {
+    loginAttemptsRef.current += 1;
+    setLoginAttempts(loginAttemptsRef.current);
+    lastFailedAttemptRef.current = Date.now();
 
-//     if (loginAttemptsRef.current >= 3) {
-//       setShowCaptcha(true);
-//       generateCaptcha();
-//     }
+    if (loginAttemptsRef.current >= 3) {
+      setShowCaptcha(true);
+      generateCaptcha();
+    }
 
-//     if (loginAttemptsRef.current >= 5) {
-//       setIsBlocked(true);
-//       setBlockTimeLeft(300); // 5 minutes
-//       toast.error(
-//         "Account temporarily locked due to multiple failed attempts. Please try again in 5 minutes."
-//       );
-//     }
-//   };
+    if (loginAttemptsRef.current >= 5) {
+      setIsBlocked(true);
+      setBlockTimeLeft(300); // 5 minutes
+      toast.error(
+        "Account temporarily locked due to multiple failed attempts. Please try again in 5 minutes."
+      );
+    }
+  };
 
-//   // Handle successful login
-//   const handleSuccessfulLogin = () => {
-//     loginAttemptsRef.current = 0;
-//     setLoginAttempts(0);
-//     setShowCaptcha(false);
-//     setIsBlocked(false);
-//     setIsSuspiciousActivity(false);
-//   };
+  // Handle successful login
+  const handleSuccessfulLogin = () => {
+    loginAttemptsRef.current = 0;
+    setLoginAttempts(0);
+    setShowCaptcha(false);
+    setIsBlocked(false);
+    setIsSuspiciousActivity(false);
+  };
 
-//   const togglePasswordVisibility = () => {
-//     setPasswordVisible(!passwordVisible);
-//   };
+  const togglePasswordVisibility = () => {
+    setPasswordVisible(!passwordVisible);
+  };
 
-//   const handleCheckboxChange = (event) => {
-//     setIsChecked(event.target.checked);
-//   };
+  const handleCheckboxChange = (event) => {
+    setIsChecked(event.target.checked);
+  };
 
-//   const handlePasswordChange = (e) => {
-//     const newPassword = e.target.value;
-//     setPassword(newPassword);
+  const handlePasswordChange = (e) => {
+    const newPassword = e.target.value;
+    setPassword(newPassword);
 
-//     if (newPassword) {
-//       const strength = checkPasswordStrength(newPassword);
-//       setPasswordStrength(strength);
-//     } else {
-//       setPasswordStrength({ level: 0, text: "", color: "" });
-//     }
-//   };
+    if (newPassword) {
+      const strength = checkPasswordStrength(newPassword);
+      setPasswordStrength(strength);
+    } else {
+      setPasswordStrength({ level: 0, text: "", color: "" });
+    }
+  };
 
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-//     if (isBlocked) {
-//       toast.error(
-//         "Account is temporarily locked. Please wait before trying again."
-//       );
-//       return;
-//     }
+    if (isBlocked) {
+      toast.error(
+        "Account is temporarily locked. Please wait before trying again."
+      );
+      return;
+    }
 
-//     if (isSuspiciousActivity) {
-//       toast.error("Suspicious activity detected. Please contact support.");
-//       return;
-//     }
+    if (isSuspiciousActivity) {
+      toast.error("Suspicious activity detected. Please contact support.");
+      return;
+    }
 
-//     if (validatedForm()) {
-//       const loginData = {
-//         email: email.toLowerCase().trim(),
-//         password,
-//         rememberMe: isChecked,
-//         timestamp: Date.now(),
-//         userAgent: navigator.userAgent,
-//         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-//       };
+    if (validatedForm()) {
+      const loginData = {
+        email: email.toLowerCase().trim(),
+        password,
+        rememberMe: isChecked,
+        timestamp: Date.now(),
+        userAgent: navigator.userAgent,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      };
 
-//       dispatch(
-//         login({
-//           loginData,
-//           toast,
-//           navigate,
-//           onSuccess: handleSuccessfulLogin,
-//           onFailure: handleFailedLogin,
-//         })
-//       );
-//     } else {
-//       toast.warn("Please correct the errors and try again");
-//       handleFailedLogin();
-//     }
-//   };
+      dispatch(
+        login({
+          loginData,
+          toast,
+          navigate,
+          onSuccess: handleSuccessfulLogin,
+          onFailure: handleFailedLogin,
+        })
+      );
+    } else {
+      toast.warn("Please correct the errors and try again");
+      handleFailedLogin();
+    }
+  };
 
-//   // Block countdown timer
-//   useEffect(() => {
-//     let timer;
-//     if (isBlocked && blockTimeLeft > 0) {
-//       timer = setInterval(() => {
-//         setBlockTimeLeft((prev) => {
-//           if (prev <= 1) {
-//             setIsBlocked(false);
-//             setShowCaptcha(false);
-//             loginAttemptsRef.current = 0;
-//             setLoginAttempts(0);
-//             return 0;
-//           }
-//           return prev - 1;
-//         });
-//       }, 1000);
-//     }
-//     return () => clearInterval(timer);
-//   }, [isBlocked, blockTimeLeft]);
+  // Block countdown timer
+  useEffect(() => {
+    let timer;
+    if (isBlocked && blockTimeLeft > 0) {
+      timer = setInterval(() => {
+        setBlockTimeLeft((prev) => {
+          if (prev <= 1) {
+            setIsBlocked(false);
+            setShowCaptcha(false);
+            loginAttemptsRef.current = 0;
+            setLoginAttempts(0);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+    return () => clearInterval(timer);
+  }, [isBlocked, blockTimeLeft]);
 
-//   // Generate captcha on mount if needed
-//   useEffect(() => {
-//     if (showCaptcha && !captchaChallenge) {
-//       generateCaptcha();
-//     }
-//   }, [showCaptcha, captchaChallenge]);
+  // Generate captcha on mount if needed
+  useEffect(() => {
+    if (showCaptcha && !captchaChallenge) {
+      generateCaptcha();
+    }
+  }, [showCaptcha, captchaChallenge]);
 
-//   useEffect(() => {
-//     if (error) {
-//       toast.error(error);
-//       dispatch(clearAuthError());
-//       handleFailedLogin();
-//     }
-//   }, [dispatch, error]);
+  useEffect(() => {
+    if (error) {
+      toast.error(error);
+      dispatch(clearAuthError());
+      handleFailedLogin();
+    }
+  }, [dispatch, error]);
 
-//   const getPasswordStrengthBar = () => {
-//     const { level } = passwordStrength;
-//     const segments = 4;
-//     const filledSegments = level;
+  const getPasswordStrengthBar = () => {
+    const { level } = passwordStrength;
+    const segments = 4;
+    const filledSegments = level;
 
-//     return (
-//       <div className="flex space-x-1 mt-1">
-//         {[...Array(segments)].map((_, i) => (
-//           <div
-//             key={i}
-//             className={`h-1 flex-1 rounded ${
-//               i < filledSegments
-//                 ? level === 1
-//                   ? "bg-red-500"
-//                   : level === 2
-//                   ? "bg-yellow-500"
-//                   : level === 3
-//                   ? "bg-green-500"
-//                   : "bg-green-600"
-//                 : "bg-gray-200"
-//             }`}
-//           />
-//         ))}
-//       </div>
-//     );
-//   };
+    return (
+      <div className="flex space-x-1 mt-1">
+        {[...Array(segments)].map((_, i) => (
+          <div
+            key={i}
+            className={`h-1 flex-1 rounded ${
+              i < filledSegments
+                ? level === 1
+                  ? "bg-red-500"
+                  : level === 2
+                  ? "bg-yellow-500"
+                  : level === 3
+                  ? "bg-green-500"
+                  : "bg-green-600"
+                : "bg-gray-200"
+            }`}
+          />
+        ))}
+      </div>
+    );
+  };
 
 //   return (
 //     <div className="font-roboto flex h-screen justify-center items-center min-h-screen bg-gray-200">
