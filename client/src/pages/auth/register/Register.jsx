@@ -393,27 +393,9 @@
 
 
     
-  const { name, email, mobile_No, gender, password, confirmPassword } =
-    registerValue;
+  
 
-  const [registerErr, setRegisterErr] = useState({});
-  const [captchaText, setCaptchaText] = useState("");
-  const [userCaptchaInput, setUserCaptchaInput] = useState("");
-  const [isChecked, setIsChecked] = useState(false);
-
-  const generateCaptcha = () => {
-    const random = Math.random().toString(36).substring(2, 8).toUpperCase();
-    setCaptchaText(random);
-  };
-
-  const isCaptchaValid = userCaptchaInput === captchaText && isChecked;
-
-  useEffect(() => {
-    generateCaptcha();
-  }, []);
-
-  const validatedForm = () => {
-    let newErrors = {};
+  
 
     if (!name) newErrors.name = "Name is required";
     if (!gender) newErrors.gender = "Gender is required";
