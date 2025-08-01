@@ -391,16 +391,7 @@
 
 
 
-const Register = () => {
-  const { isLoading, error } = useSelector((state) => state.auth);
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
 
-  const [passwordVisible, setPasswordVisible] = useState(false);
-  const [confirmPasswordVisible, setConfirmPasswordVisible] = useState(false);
-
-  const [registerValue, setRegisterValue] = useState({
-    name: "",
     email: "",
     mobile_No: "",
     gender: "",
