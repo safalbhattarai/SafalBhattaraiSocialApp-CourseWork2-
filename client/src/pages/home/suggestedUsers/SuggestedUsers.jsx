@@ -68,7 +68,7 @@ const handleFollow = (userId) => {
             <h3 className="font-semibold text-gray-800 mb-4 text-lg">Suggested for you</h3>
 
             <div className="space-y-3">
-                {followUsers.map((user) => (
+                {followUsers?.map((user) => (
                     <div key={user._id} className="flex items-center justify-between group hover:bg-gray-50 p-2 rounded-lg transition-colors duration-200">
                         <div className="flex items-center space-x-3 flex-1 min-w-0">
                             {/* User Avatar */}

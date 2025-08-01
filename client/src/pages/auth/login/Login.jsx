@@ -3,12 +3,13 @@ import {
   FaExclamationTriangle,
   FaEye,
   FaEyeSlash,
-  FaShieldAlt,
+  
 } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { clearAuthError, login } from "../../../redux/features/auth/authSlice";
+import ConnectImg from "../../../assets/images/connectify.png"
 
 const Login = () => {
   const { isLoading, error } = useSelector((state) => state.auth);
@@ -322,28 +323,31 @@ const Login = () => {
   };
 
   return (
-    <div className="font-roboto flex h-screen justify-center items-center min-h-screen bg-gray-100">
-      <div className="w-1/2 flex items-center justify-center">
-        <div className="text-center">
-          <FaShieldAlt className="text-5xl text-indigo-600 mx-auto mb-5" />
-          <h3 className="text-2xl font-semibold text-gray-900 mb-3">
-            Secure Your Account with Confidence
-          </h3>
-          <p className="text-base text-gray-700 mb-6">
-            We're committed to protecting your information with state-of-the-art
-            security.
-          </p>
-          {loginAttempts > 0 && (
-            <div className="mt-4 p-3 bg-yellow-200 rounded-xl border border-yellow-400">
-              <FaExclamationTriangle className="inline text-yellow-600 mr-2" />
-              <span className="text-sm text-yellow-800">
-                {loginAttempts} failed attempt{loginAttempts > 1 ? "s" : ""}{" "}
-                detected
-              </span>
-            </div>
-          )}
-        </div>
+    <div className="font-roboto flex h-screen justify-center items-center min-h-screen bg-gray-200">
+ <div className="w-1/2 flex items-center justify-center">
+  <div className="text-center">
+    <img
+      src={ConnectImg} // Replace with actual path
+      alt="Security Shield"
+      className="w-20 h-20 mx-auto mb-5"
+    />
+    <h3 className="text-2xl font-semibold text-gray-900 mb-3">
+      safal bhattarai secure account from hacking 
+    </h3>
+    <p className="text-base text-gray-700 mb-6">
+      safal social media app connectify is the secure web application 
+    </p>
+    {loginAttempts > 0 && (
+      <div className="mt-4 p-3 bg-yellow-200 rounded-xl border border-yellow-400">
+        <FaExclamationTriangle className="inline text-yellow-600 mr-2" />
+        <span className="text-sm text-yellow-800">
+          {loginAttempts} failed attempt{loginAttempts > 1 ? "s" : ""} detected
+        </span>
       </div>
+    )}
+  </div>
+</div>
+
 
       <div className="w-full max-w-md bg-white rounded-lg shadow-md p-8 font-roboto">
         <h2 className="text-2xl font-bold text-gray-800 mb-6 font-roboto">

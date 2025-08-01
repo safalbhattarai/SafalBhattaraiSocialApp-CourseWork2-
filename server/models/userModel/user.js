@@ -127,7 +127,7 @@ userSchema.pre("save", async function (next) {
 
 userSchema.methods.generateAccessToken = function () {
   return jwt.sign({ id: this._id }, process.env.JWT_SECRET, {
-    expiresIn: "1h", // 1h minutes
+    expiresIn: "10m", // 1h minutes
   });
 };
 
