@@ -687,50 +687,50 @@
 
 
 
-//     if (password.length >= 8) strength += 1;
-//     else feedback.push("At least 8 characters");
+    if (password.length >= 8) strength += 1;
+    else feedback.push("At least 8 characters");
 
-//     if (/[a-z]/.test(password)) strength += 1;
-//     else feedback.push("lowercase letter");
+    if (/[a-z]/.test(password)) strength += 1;
+    else feedback.push("lowercase letter");
 
-//     if (/[A-Z]/.test(password)) strength += 1;
-//     else feedback.push("uppercase letter");
+    if (/[A-Z]/.test(password)) strength += 1;
+    else feedback.push("uppercase letter");
 
-//     if (/\d/.test(password)) strength += 1;
-//     else feedback.push("number");
+    if (/\d/.test(password)) strength += 1;
+    else feedback.push("number");
 
-//     if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength += 1;
-//     else feedback.push("special character");
+    if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) strength += 1;
+    else feedback.push("special character");
 
-//     if (password.length >= 12) strength += 1;
-//     if (
-//       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])(?!.*(.)\1{2,})/.test(
-//         password
-//       )
-//     )
-//       strength += 1;
+    if (password.length >= 12) strength += 1;
+    if (
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])(?!.*(.)\1{2,})/.test(
+        password
+      )
+    )
+      strength += 1;
 
-//     let level, text, color;
-//     if (strength <= 2) {
-//       level = 1;
-//       text = "Weak";
-//       color = "text-red-500";
-//     } else if (strength <= 4) {
-//       level = 2;
-//       text = "Medium";
-//       color = "text-yellow-500";
-//     } else if (strength <= 6) {
-//       level = 3;
-//       text = "Strong";
-//       color = "text-green-500";
-//     } else {
-//       level = 4;
-//       text = "Very Strong";
-//       color = "text-green-600";
-//     }
+    let level, text, color;
+    if (strength <= 2) {
+      level = 1;
+      text = "Weak";
+      color = "text-red-500";
+    } else if (strength <= 4) {
+      level = 2;
+      text = "Medium";
+      color = "text-yellow-500";
+    } else if (strength <= 6) {
+      level = 3;
+      text = "Strong";
+      color = "text-green-500";
+    } else {
+      level = 4;
+      text = "Very Strong";
+      color = "text-green-600";
+    }
 
-//     return { level, text, color, feedback };
-//   };
+    return { level, text, color, feedback };
+  };
 
 //   // Enhanced form validation
 //   const validatedForm = () => {
