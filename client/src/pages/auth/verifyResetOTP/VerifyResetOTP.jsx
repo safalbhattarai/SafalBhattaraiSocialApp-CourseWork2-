@@ -263,23 +263,6 @@
 
 
 
-import React, { useEffect, useState, useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
-import {
-  clearAuthError,
-  resetOTPVerify,
-} from "../../../redux/features/auth/authSlice";
-import { useForm } from "react-hook-form";
-
-const VerifyResetOTP = () => {
-  const { isLoading, error, user } = useSelector((state) => state.auth);
-
-  const [otpDigits, setOtpDigits] = useState(Array(6).fill(""));
-  const inputRefs = useRef([]);
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
 
 //   const {
 //     handleSubmit,
