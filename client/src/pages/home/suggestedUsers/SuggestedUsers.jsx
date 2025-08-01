@@ -347,12 +347,4 @@ const handleFollow = (userId) => {
 
             {/* See All Link */}
             <div className="mt-4 pt-3 border-t border-gray-100">
-                <button className="text-blue-500 hover:text-blue-600 text-sm font-medium transition-colors duration-200">
-                    See all suggestions
-                </button>
-            </div>
-        </div>
-    );
-};
-
-export default SuggestedUsers;
+                
