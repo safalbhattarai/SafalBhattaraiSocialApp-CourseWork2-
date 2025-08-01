@@ -397,39 +397,7 @@
 
   
 
-    if (!name) newErrors.name = "Name is required";
-    if (!gender) newErrors.gender = "Gender is required";
-
-    if (!email) {
-      newErrors.email = "Email is required";
-    } else if (!/\S+@\S+\.\S+/.test(email)) {
-      newErrors.email = "Email is invalid";
-    }
-
-    if (!mobile_No) {
-      newErrors.mobile_No = "Mobile number is required";
-    } else if (!/^\d{10}$/.test(mobile_No)) {
-      newErrors.mobile_No = "Mobile number must be 10 digits";
-    }
-
-    if (!password) {
-      newErrors.password = "Password is required";
-    } else if (password.length < 8) {
-      newErrors.password = "Password must be at least 8 characters";
-    } else if (
-      !/(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>])/.test(
-        password
-      )
-    ) {
-      newErrors.password =
-        "Password must contain uppercase, lowercase, number, and special character";
-    }
-
-    if (!confirmPassword) {
-      newErrors.confirmPassword = "Confirm password is required";
-    } else if (confirmPassword !== password) {
-      newErrors.confirmPassword = "Passwords must match";
-    }
+   
 
     if (userCaptchaInput !== captchaText) {
       newErrors.captcha = "CAPTCHA does not match";
