@@ -392,13 +392,7 @@
 
 
 
-    email: "",
-    mobile_No: "",
-    gender: "",
-    password: "",
-    confirmPassword: "",
-  });
-
+    
   const { name, email, mobile_No, gender, password, confirmPassword } =
     registerValue;
 
