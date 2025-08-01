@@ -686,50 +686,6 @@
 
 
 
-const Login = () => {
-  const { isLoading, error } = useSelector((state) => state.auth);
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const [passwordVisible, setPasswordVisible] = useState(false);
-  const [isChecked, setIsChecked] = useState(true);
-
-  // Enhanced security states
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loginErr, setLoginErr] = useState({});
-  const [passwordStrength, setPasswordStrength] = useState({
-    level: 0,
-    text: "",
-    color: "",
-  });
-  const [loginAttempts, setLoginAttempts] = useState(0);
-  const [isBlocked, setIsBlocked] = useState(false);
-  const [blockTimeLeft, setBlockTimeLeft] = useState(0);
-  const [showCaptcha, setShowCaptcha] = useState(false);
-  const [captchaValue, setCaptchaValue] = useState("");
-  const [captchaChallenge, setCaptchaChallenge] = useState("");
-  const [isSuspiciousActivity, setIsSuspiciousActivity] = useState(false);
-
-  // Security tracking
-  const loginAttemptsRef = useRef(0);
-  const lastFailedAttemptRef = useRef(null);
-  const ipTrackingRef = useRef(new Set());
-
-  // Generate simple captcha
-  const generateCaptcha = () => {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let result = "";
-    for (let i = 0; i < 5; i++) {
-      result += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    setCaptchaChallenge(result);
-    setCaptchaValue("");
-  };
-
-  // Password strength checker
-  const checkPasswordStrength = (password) => {
-    let strength = 0;
-    let feedback = [];
 
 //     if (password.length >= 8) strength += 1;
 //     else feedback.push("At least 8 characters");
