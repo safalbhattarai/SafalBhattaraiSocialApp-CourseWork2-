@@ -685,18 +685,6 @@
 
 
 
-// import { useEffect, useRef, useState } from "react";
-// import {
-//   FaExclamationTriangle,
-//   FaEye,
-//   FaEyeSlash,
-  
-// } from "react-icons/fa";
-// import { useDispatch, useSelector } from "react-redux";
-// import { Link, useNavigate } from "react-router-dom";
-// import { toast } from "react-toastify";
-// import { clearAuthError, login } from "../../../redux/features/auth/authSlice";
-// import ConnectImg from "../../../assets/images/connectify.png"
 
 // const Login = () => {
 //   const { isLoading, error } = useSelector((state) => state.auth);
