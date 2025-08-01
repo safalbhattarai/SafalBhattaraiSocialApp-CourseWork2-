@@ -819,32 +819,6 @@
 
 
 
-import { useEffect, useRef, useState } from 'react'
-import {
-    FaBirthdayCake,
-    FaCalendarAlt,
-    FaCamera,
-    FaCheckCircle,
-    FaEdit,
-    FaEnvelope,
-    FaExclamationCircle,
-    FaMapMarkerAlt,
-    FaPhone,
-    FaSave,
-    FaShieldAlt,
-    FaTimes,
-    FaUser,
-    FaUserCheck,
-    FaUsers
-} from 'react-icons/fa'
-import { useDispatch, useSelector } from 'react-redux'
-import { toast } from 'react-toastify'
-import { clearAuthError, getProfileData, updateProfileAction } from '../../../redux/features/auth/authSlice'
-
-const ProfileInformation = () => {
-    const { loading, error, isError, isLoading, user } = useSelector((state) => state.auth)
-    const dispatch = useDispatch()
-    const fileInputRef = useRef(null)
 
     // Edit mode state
     const [isEditing, setIsEditing] = useState(false)
