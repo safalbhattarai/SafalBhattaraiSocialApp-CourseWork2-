@@ -399,68 +399,7 @@
 
    
 
-    if (userCaptchaInput !== captchaText) {
-      newErrors.captcha = "CAPTCHA does not match";
-      generateCaptcha(); // regenerate new CAPTCHA on fail
-    }
-
-    if (!isChecked) {
-      newErrors.checkbox = "You must agree to continue";
-    }
-
-    setRegisterErr(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleChange = (e) => {
-    let { name, value } = e.target;
-    setRegisterValue({ ...registerValue, [name]: value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validatedForm()) {
-      dispatch(register({ registerData: registerValue, toast, navigate }));
-    } else {
-      toast.warn("Please fill in all required fields correctly!");
-    }
-  };
-
-  useEffect(() => {
-    if (error) {
-      toast.error(error);
-      dispatch(clearAuthError());
-    }
-  }, [dispatch, error]);
-
-  return (
-    <div className="font-roboto flex justify-center items-center min-h-screen bg-gray-100 py-8">
-      <div className="w-2/5 min-w-[500px] flex bg-white rounded-lg shadow-md p-8 border border-gray-300">
-        <div className="w-full">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
-            Create a New Account
-          </h2>
-          <form onSubmit={handleSubmit}>
-            <div className="grid grid-cols-2 gap-4 mb-4">
-              <div>
-                <label className="block text-gray-500 font-medium mb-2">
-                  Name*
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  className="text-sm block w-full bg-neutral-50 text-neutral-600 border border-stone-300 rounded-sm py-3 px-4"
-                  placeholder="Enter your Full Name"
-                  value={name}
-                  onChange={handleChange}
-                />
-                {registerErr.name && (
-                  <p className="text-red-500 text-xs mt-1">
-                    {registerErr.name}
-                  </p>
-                )}
-              </div>
-
+    
               <div>
                 <label className="block text-gray-500 font-medium mb-2">
                   Gender*
