@@ -532,73 +532,7 @@
 
 
 
-import { tryCatchAsyncError } from "../../middlewares/tryCatchHandler.js";
-import ErrorHandler from "../../utils/errorHandler.js";
-import Chat from "../../models/chatModel/chat.js";
-import {
-  ALERT,
-  NEW_ATTACHMENT,
-  NEW_MESSAGE_ALERT,
-  REFETCH_CHATS,
-} from "../../constants/event.js";
-import { deleteFilesFromCloudinary, emitEvent } from "../../utils/features.js";
-import { getOtherMember } from "../../lib/helper.js";
-import User from "../../models/userModel/user.js";
-import Message from "../../models/messageModel/message.js";
 
-//createGroup
-export const createGroupChat = tryCatchAsyncError(async (req, res, next) => {
-  const { name, members } = req.body;
-
-  if (members.length < 2) {
-    return next(
-      new ErrorHandler("Group Chat must have at least 3 members", 400)
-    );
-  }
-
-  const allMembers = [...members, req.user];
-  await Chat.create({
-    name,
-    groupChat: true,
-    creator: req.user,
-    members: allMembers,
-  });
-
-  emitEvent(req, ALERT, allMembers, `Welcome to ${name} group`);
-  emitEvent(req, REFETCH_CHATS, members);
-
-  return res.status(201).json({
-    success: true,
-    message: "Group created!",
-  });
-});
-
-//getMyChats
-export const getMyChats = tryCatchAsyncError(async (req, res, next) => {
-  const chats = await Chat.find({ members: req.user }).populate(
-    "members",
-    "name email avatar"
-  );
-  if (!chats) return next(new ErrorHandler("Chat not found!", 404));
-
-  const transformedChats = chats.map(({ _id, name, members, groupChat }) => {
-    const otherMember = getOtherMember(members, req.user);
-
-    return {
-      _id,
-      groupChat,
-      avatar: groupChat
-        ? members.slice(0, 3).map(({ avatar }) => avatar.url)
-        : [otherMember.avatar.url],
-      name: groupChat ? name : otherMember.name,
-      members: members.reduce((prev, curValue) => {
-        if (curValue._id.toString() !== req.user.toString()) {
-          prev.push(curValue._id);
-        }
-        return prev;
-      }, []),
-    };
-  });
   return res.status(200).json({
     success: true,
     message: "Chat retrieve successFully!",
